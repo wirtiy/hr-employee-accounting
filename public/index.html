@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HR Desk — Сотрудники</title><link rel="stylesheet" href="/styles.css"></head>
+<body>
+<aside class="sidebar"><div class="brand"><span>H</span><div><b>HR DESK</b><small>КАДРОВЫЙ УЧЁТ</small></div></div><p>РАБОЧЕЕ ПРОСТРАНСТВО</p><a class="active">▦ Сотрудники</a><div class="profile">HR　 HR-специалист<small>Панель управления</small></div></aside>
+<main><header>Рабочее пространство　/　<b>Сотрудники</b><span>● Кадровая база</span></header><section class="content">
+<div class="heading"><div><small>УПРАВЛЕНИЕ ПЕРСОНАЛОМ</small><h1>Сотрудники</h1><p>Единая база данных сотрудников организации</p></div><button id="addBtn">＋ Добавить сотрудника</button></div>
+<div class="stats"><article>Всего сотрудников<strong id="totalCount">0</strong></article><article>Работают<strong id="activeCount">0</strong></article><article>Уволены<strong id="dismissedCount">0</strong></article></div>
+<section class="panel"><div class="panelTitle"><div><h2>Список сотрудников</h2><p>Просмотр, поиск и управление кадровыми данными</p></div><span id="shownCount">0 записей</span></div>
+<div class="filters"><input id="search" placeholder="Поиск по ФИО..."><select id="department"><option value="">Все отделы</option></select><select id="position"><option value="">Все должности</option></select><button class="light" id="resetBtn">Сбросить</button></div>
+<div class="tableWrap"><table><thead><tr><th>СОТРУДНИК</th><th>ОТДЕЛ / ДОЛЖНОСТЬ</th><th>КОНТАКТЫ</th><th>ЗАРПЛАТА</th><th>ПРИНЯТ</th><th>СТАТУС</th><th>ДЕЙСТВИЯ</th></tr></thead><tbody id="employeeRows"></tbody></table><div id="emptyState">Сотрудники не найдены. Добавьте первую запись.</div></div></section>
+</section></main>
+<dialog id="employeeDialog"><form id="employeeForm"><div class="modalHead"><h2 id="modalTitle">Новый сотрудник</h2><button type="button" class="close" id="closeBtn">×</button></div><div class="formGrid">
+<label>ФИО *<input name="full_name" required></label><label>Дата рождения *<input name="birth_date" type="date" required></label>
+<label>Паспорт *<input name="passport" placeholder="0000 000000" required></label><label>Телефон *<input name="phone" placeholder="+7 (999) 999-99-99" required></label>
+<label>Электронная почта<input name="email" type="email"></label><label>Дата принятия *<input name="hire_date" type="date" required></label>
+<label class="wide">Адрес проживания *<input name="address" required></label>
+<label>Отдел *<div class="catalog"><select name="department" id="employeeDepartment" required></select><button type="button" id="addDepartmentBtn">＋</button></div></label>
+<label>Должность *<div class="catalog"><select name="position" id="employeePosition" required></select><button type="button" id="addPositionBtn">＋</button></div></label>
+<label>Зарплата, ₽ *<input name="salary" type="number" min="0" step="1" required></label></div>
+<p class="hint">* — обязательные поля. Нажмите ＋ рядом с отделом или должностью, чтобы добавить новый вариант.</p><div class="modalActions"><button type="button" class="light" id="cancelBtn">Отмена</button><button type="submit" id="saveBtn">Сохранить</button></div><p id="formError" class="error"></p></form></dialog>
+<script src="/app.js"></script></body></html>
